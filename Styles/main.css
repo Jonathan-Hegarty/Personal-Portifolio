@@ -607,6 +607,25 @@ h3 {
   border-color: rgba(200, 241, 105, 0.18);
 }
 
+.electron-layer {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.hero-art.is-spinning .atom-orbit-one .electron-layer {
+  animation: spin-electrons 8s linear infinite;
+}
+
+.hero-art.is-spinning .atom-orbit-two .electron-layer {
+  animation: spin-electrons 6s linear infinite reverse;
+}
+
+.hero-art.is-spinning .atom-orbit-three .electron-layer {
+  animation: spin-electrons 10s linear infinite;
+}
+
 .electron {
   position: absolute;
   width: 8px;
@@ -615,6 +634,27 @@ h3 {
   background: var(--accent);
   box-shadow: 0 0 14px rgba(200, 241, 105, 0.9);
   transform: translate(-50%, -50%);
+}
+
+.electron-afterimage {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(200, 241, 105, 0.78);
+  opacity: 0.55;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: electron-afterimage-fade 500ms ease-out forwards;
+}
+
+@keyframes electron-afterimage-fade {
+  to {
+    opacity: 0;
+    filter: blur(1px);
+    box-shadow: 0 0 1px rgba(200, 241, 105, 0);
+    transform: translate(-50%, -50%) scale(0.35);
+  }
 }
 
 .atom-orbit-one .electron:nth-child(1) {
@@ -708,24 +748,12 @@ h3 {
   transform: scale(1.05);
 }
 
-.hero-art.is-spinning .atom-orbit-one {
-  animation: spin-orbit 8s linear infinite;
-}
-
-.hero-art.is-spinning .atom-orbit-two {
-  animation: spin-orbit 6s linear infinite reverse;
-}
-
-.hero-art.is-spinning .atom-orbit-three {
-  animation: spin-orbit 10s linear infinite;
-}
-
-@keyframes spin-orbit {
+@keyframes spin-electrons {
   from {
-    transform: translate(-50%, -50%) rotate(0deg);
+    transform: rotate(0deg);
   }
   to {
-    transform: translate(-50%, -50%) rotate(360deg);
+    transform: rotate(360deg);
   }
 }
 
@@ -1137,7 +1165,7 @@ h3 {
     transition-duration: 0.01ms !important;
   }
 
-  .hero-art.is-spinning .atom-orbit {
+  .hero-art.is-spinning .atom-orbit .electron-layer {
     animation: none;
   }
 }
