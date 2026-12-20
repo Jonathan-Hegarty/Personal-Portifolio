@@ -800,6 +800,97 @@ h3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.home-skills {
+  padding: 4.5rem 0 5.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.skills-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.skill-group {
+  min-width: 0;
+  padding: 1.35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(28, 37, 29, 0.96), rgba(22, 29, 23, 0.96));
+}
+
+.skill-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.skill-group-heading h3 {
+  font-size: 1.08rem;
+}
+
+.skill-group-number {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.skill-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  min-height: 60px;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.skill-item:hover:not(.skill-more) {
+  transform: translateY(-2px);
+  border-color: rgba(200, 241, 105, 0.4);
+  background: rgba(200, 241, 105, 0.04);
+}
+
+.skill-more {
+  padding: 0 0.65rem;
+  border: 0;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.skill-icon-frame {
+  display: grid;
+  flex: 0 0 36px;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #e8eee1;
+}
+
+.skill-icon-frame img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
 .card,
 .photo-card,
 .cert-card,
@@ -1078,6 +1169,10 @@ h3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .skills-groups {
+    grid-template-columns: 1fr;
+  }
+
   .home-about {
     gap: 2rem;
     padding: 2rem;
@@ -1132,6 +1227,24 @@ h3 {
 
   .featured-grid {
     grid-template-columns: 1fr;
+  }
+
+  .home-skills {
+    padding: 3.5rem 0;
+  }
+
+  .skill-group {
+    padding: 1rem;
+  }
+
+  .skill-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill-item {
+    gap: 0.5rem;
+    padding: 0.5rem;
+    font-size: 0.82rem;
   }
 
   .project-card {
