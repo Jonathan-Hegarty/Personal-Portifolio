@@ -454,7 +454,7 @@ a:focus-visible,
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: url("../Images/logo.png") center / cover no-repeat;
+  background: url("../Images/logo-square.png") center / contain no-repeat;
   box-shadow: 0 0 16px rgba(200, 241, 105, 0.16);
   mix-blend-mode: lighten;
 }
@@ -695,7 +695,7 @@ h3 {
   width: min(190px, 46%);
   aspect-ratio: 1;
   margin: 0;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 50%;
   filter: drop-shadow(0 12px 30px rgba(200, 241, 105, 0.2));
   mix-blend-mode: lighten;
