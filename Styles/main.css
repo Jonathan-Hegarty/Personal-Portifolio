@@ -909,6 +909,27 @@ h3 {
   transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 
+.ai-assisted-section {
+  margin-bottom: 3rem;
+}
+
+.ai-assisted-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+}
+
+.ai-assisted-heading h2 {
+  margin: 0;
+}
+
+.ai-assisted-heading img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
 .project-card:hover {
   transform: translateY(-5px);
   border-color: rgba(200, 241, 105, 0.46);
